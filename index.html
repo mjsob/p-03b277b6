@@ -3,7 +3,7 @@
 <style>body{margin:0;min-height:90vh;display:grid;place-items:center;font:17px/1.6 system-ui,sans-serif;background:#f2f4f6;color:#191f28;word-break:keep-all;text-align:center}p{padding:24px}</style></head>
 <body><p id="m">불러오고 있어요.</p><script>(function(){var K0=location.hash;
 function key(){var b=atob(K0.slice(1).replace(/-/g,'+').replace(/_/g,'/')),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return crypto.subtle.importKey('raw',u,'AES-GCM',false,['decrypt'])}
-function dec(n){return Promise.all([fetch(n).then(function(r){if(!r.ok)throw Error('net');return r.arrayBuffer()}),key()]).then(function(a){return crypto.subtle.decrypt({name:'AES-GCM',iv:a[0].slice(0,12)},a[1],a[0].slice(12))})}
+function dec(n){return Promise.all([fetch(n,{cache:'no-cache'}).then(function(r){if(!r.ok)throw Error('net');return r.arrayBuffer()}),key()]).then(function(a){return crypto.subtle.decrypt({name:'AES-GCM',iv:a[0].slice(0,12)},a[1],a[0].slice(12))})}
 
 function say(t){document.getElementById('m').textContent=t}
 if(K0.length<40)return say('링크 전체를 복사해서 다시 열어 보세요.');
